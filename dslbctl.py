@@ -225,6 +225,9 @@ class DSLBClient: # this class solely exists for clients that import it from her
 
             if not self.socket_path:
                 raise RuntimeError("Server did not provide a socket path")
+            if self.socket_path.startswith("Error:"):
+                raise RuntimeError("Server did not start succesfully:\n"+(self.socket_path.removeprefix("Error:")))
+                
 
             self.socket = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             self.socket.connect(self.socket_path)
