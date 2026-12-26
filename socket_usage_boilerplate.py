@@ -9,8 +9,8 @@ SERVER_COMMAND = [
 ]
 
 def main(client):
-    result = client.send("list")
-    print(result)
+    #result = client.send("list")
+    #print(result)
 
 
 if __name__ == "__main__":
